@@ -1,0 +1,40 @@
+<div class="page">
+  <div class="todo-wrapper">
+
+    <div class="todo-app">
+      <h1>Todo</h1>
+
+      <div class="todo-input">
+        <input type="text" placeholder="چی کار داری انجام بدی؟" [(ngModel)]="newTodo" (keyup.enter)="add()" />
+
+        <button class="btn-add" (click)="add()">add</button>
+      </div>
+
+      <ul class="todo-list">
+        <li *ngFor="let todo of todos" [class.completed]="todo.completed">
+          <label>
+            <input type="checkbox" [checked]="todo.completed" (change)="toggle(todo)" />
+            <span>{{ todo.title }}</span>
+          </label>
+
+          <button class="btn-remove" (click)="remove(todo.id)">✕</button>
+        </li>
+      </ul>
+
+      <p class="empty" *ngIf="todos.length === 0">
+        هیچ کاری ثبت نشده
+      </p>
+    </div>
+
+    <div class="todo-cards" *ngIf="todos.length">
+      <div class="todo-card" *ngFor="let todo of todos">
+        <h3>{{ todo.title }}</h3>
+        <span class="status" [class.done]="todo.completed" [class.pending]="!todo.completed">
+
+          {{ todo.completed ? 'انجام شده' : 'در انتظار' }}
+        </span>
+      </div>
+    </div>
+
+  </div>
+</div>
